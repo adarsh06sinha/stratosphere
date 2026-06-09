@@ -1,0 +1,10 @@
+apiVersion: v2
+name: stratosphere
+description: Stratosphere — enterprise SaaS platform Helm chart
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+home: https://github.com/adarsh06sinha/stratosphere
+maintainers:
+  - name: Stratosphere Platform Team
+    email: platform@stratosphere.local

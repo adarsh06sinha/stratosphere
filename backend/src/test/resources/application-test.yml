@@ -1,0 +1,21 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  cache:
+    type: none
+
+stratosphere:
+  security:
+    jwt:
+      secret: test-secret-test-secret-test-secret-test-secret
+  notification:
+    email:
+      enabled: false
+
+logging:
+  level:
+    org.testcontainers: WARN
+    com.zaxxer.hikari: WARN

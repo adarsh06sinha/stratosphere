@@ -1,0 +1,43 @@
+replicaCount: 3
+
+image:
+  repository: ghcr.io/your-org/stratosphere-backend
+  tag: "0.1.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+ingress:
+  enabled: true
+  className: nginx
+  host: api.stratosphere.local
+  tlsSecretName: stratosphere-tls
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+
+resources:
+  requests: { cpu: "250m", memory: "512Mi" }
+  limits:   { cpu: "1",    memory: "1Gi" }
+
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 12
+  targetCPUUtilizationPercentage: 70
+
+env:
+  SPRING_PROFILES_ACTIVE: prod
+
+# Sensitive values — override via helm install --set or external secrets manager
+secrets:
+  databaseUrl: "jdbc:postgresql://stratosphere-postgres:5432/stratosphere"
+  databaseUser: "stratosphere"
+  databasePassword: "change-me"
+  jwtSecret: "change-me-256-bit-string-minimum"
+
+probes:
+  readiness: { path: /actuator/health/readiness, initialDelay: 20, period: 10 }
+  liveness:  { path: /actuator/health/liveness,  initialDelay: 60, period: 15 }

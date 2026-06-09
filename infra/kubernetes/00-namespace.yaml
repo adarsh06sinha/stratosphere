@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: stratosphere
+  labels:
+    name: stratosphere
+    app.kubernetes.io/part-of: stratosphere

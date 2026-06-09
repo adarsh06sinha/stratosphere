@@ -1,0 +1,57 @@
+# Local development stack — Postgres, Redis, Mailhog, Backend.
+# Bring up:   docker compose -f infra/docker/docker-compose.yml up
+# Tear down:  docker compose -f infra/docker/docker-compose.yml down -v
+
+name: stratosphere
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: stratosphere
+      POSTGRES_USER: stratosphere
+      POSTGRES_PASSWORD: stratosphere
+    ports: ["5432:5432"]
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U stratosphere"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+
+  mailhog:
+    image: mailhog/mailhog:latest
+    ports:
+      - "1025:1025"   # SMTP
+      - "8025:8025"   # Web UI
+
+  backend:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis:    { condition: service_started }
+    environment:
+      SPRING_PROFILES_ACTIVE: local
+      STRATOSPHERE_DB_URL: jdbc:postgresql://postgres:5432/stratosphere
+      STRATOSPHERE_DB_USER: stratosphere
+      STRATOSPHERE_DB_PASSWORD: stratosphere
+      STRATOSPHERE_REDIS_HOST: redis
+      STRATOSPHERE_REDIS_PORT: 6379
+      STRATOSPHERE_JWT_SECRET: local-dev-secret-please-replace-in-prod-32bytes-min
+      STRATOSPHERE_MAIL_HOST: mailhog
+      STRATOSPHERE_MAIL_PORT: 1025
+      STRATOSPHERE_EMAIL_ENABLED: "true"
+    ports: ["8080:8080"]
+
+volumes:
+  postgres_data:
