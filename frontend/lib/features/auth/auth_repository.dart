@@ -29,7 +29,7 @@ class AuthRepository {
     try {
       await _dio.post('/auth/logout');
     } catch (_) {
-      // Best-effort — clear local tokens regardless.
+      // Best-effort - clear local tokens regardless.
     } finally {
       await _storage.clear();
     }

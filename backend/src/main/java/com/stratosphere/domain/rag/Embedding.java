@@ -3,7 +3,7 @@ package com.stratosphere.domain.rag;
 /**
  * A dense vector representation of a chunk's text.
  *
- * <p>Stored as a float[] so we can swap embedding models freely — the
+ * <p>Stored as a float[] so we can swap embedding models freely - the
  * vector store only needs to know the dimension matches at query time.
  */
 public record Embedding(float[] vector) {

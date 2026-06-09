@@ -28,7 +28,7 @@ class ApiClientFactory {
         handler.next(options);
       },
       onError: (e, handler) async {
-        // 401 — try one refresh + retry. Beyond that, propagate.
+        // 401 - try one refresh + retry. Beyond that, propagate.
         if (e.response?.statusCode == 401) {
           final refresh = await _storage.readRefreshToken();
           if (refresh != null) {

@@ -98,4 +98,4 @@ All list endpoints accept Spring's standard pagination query params:
 | `FORBIDDEN`           | 403  | Authenticated but role is insufficient            |
 | `RESOURCE_NOT_FOUND`  | 404  | Aggregate not found                               |
 | `DUPLICATE_RESOURCE`  | 409  | Uniqueness constraint violated                    |
-| `INTERNAL_ERROR`      | 500  | Unhandled — see logs (correlation ID will match)  |
+| `INTERNAL_ERROR`      | 500  | Unhandled - see logs (correlation ID will match)  |

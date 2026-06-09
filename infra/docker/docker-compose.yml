@@ -1,4 +1,4 @@
-# Local development stack — Postgres, Redis, Mailhog, Backend.
+# Local development stack - Postgres, Redis, Mailhog, Backend.
 # Bring up:   docker compose -f infra/docker/docker-compose.yml up
 # Tear down:  docker compose -f infra/docker/docker-compose.yml down -v
 

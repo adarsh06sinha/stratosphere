@@ -47,8 +47,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                 );
                 SecurityContextHolder.getContext().setAuthentication(principal);
             } catch (InvalidTokenException ex) {
-                log.debug("Rejecting request — invalid JWT: {}", ex.getMessage());
-                // Don't throw — let downstream return 401 via entry point.
+                log.debug("Rejecting request - invalid JWT: {}", ex.getMessage());
+                // Don't throw - let downstream return 401 via entry point.
                 SecurityContextHolder.clearContext();
             }
         }

@@ -13,7 +13,7 @@ import java.io.IOException;
 import java.util.UUID;
 
 /**
- * Ensures every request carries a correlation ID — either reusing the
+ * Ensures every request carries a correlation ID - either reusing the
  * inbound {@code X-Correlation-Id} header or minting a new one.
  *
  * <p>The ID is placed into the SLF4J MDC for log enrichment and echoed

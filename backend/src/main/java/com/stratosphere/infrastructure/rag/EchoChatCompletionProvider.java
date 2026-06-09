@@ -52,7 +52,7 @@ public class EchoChatCompletionProvider implements ChatCompletionProvider {
                     String snippet = c.chunk().text().strip()
                             .replaceAll("\\s+", " ");
                     if (snippet.length() > 280) snippet = snippet.substring(0, 280).strip() + "…";
-                    return "  [%d] %s — %s (score=%.3f)\n      %s".formatted(
+                    return "  [%d] %s - %s (score=%.3f)\n      %s".formatted(
                             i + 1,
                             c.parent().source(),
                             c.parent().title(),
@@ -61,7 +61,7 @@ public class EchoChatCompletionProvider implements ChatCompletionProvider {
                 })
                 .collect(Collectors.joining("\n\n"));
         out.append(snippets);
-        out.append("\n\n(Answer synthesized by stub — wire up a real LLM provider in production.)");
+        out.append("\n\n(Answer synthesized by stub - wire up a real LLM provider in production.)");
         return out.toString();
     }
 }

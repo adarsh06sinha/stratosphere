@@ -102,7 +102,7 @@ require migrations to remain backward-compatible. Follow the rule:
 | Source       | How                                                           |
 |--------------|---------------------------------------------------------------|
 | Logs         | Pods emit JSON (logback-spring.xml). Ship via Fluent Bit/Loki |
-| Metrics      | `/actuator/prometheus` — annotated for scrape                 |
+| Metrics      | `/actuator/prometheus` - annotated for scrape                 |
 | Traces       | Wire OpenTelemetry SDK (TODO) and export to Tempo / Jaeger    |
 | Dashboards   | See `infra/observability/grafana-*.json` (TODO scaffold)      |
 

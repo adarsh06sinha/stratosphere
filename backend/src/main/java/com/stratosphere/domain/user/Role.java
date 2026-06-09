@@ -1,7 +1,7 @@
 package com.stratosphere.domain.user;
 
 /**
- * RBAC roles for the platform. Order matters — higher enum ordinal == more privilege,
+ * RBAC roles for the platform. Order matters - higher enum ordinal == more privilege,
  * which is leveraged by {@code RoleHierarchyUtil} when comparing access levels.
  */
 public enum Role {

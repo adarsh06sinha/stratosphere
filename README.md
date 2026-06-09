@@ -1,6 +1,6 @@
 # Stratosphere
 
-> **Enterprise SaaS platform reference architecture** — Spring Boot 3 + Java 21
+> **Enterprise SaaS platform reference architecture** - Spring Boot 3 + Java 21
 > backend, Flutter cross-platform client, full DevOps story from local Docker
 > Compose through Kubernetes + Helm.
 
@@ -16,14 +16,14 @@ Stratosphere demonstrates how to build a production-grade SaaS backend
 following Clean Architecture / DDD / Hexagonal layering, with first-class
 support for:
 
-- **Authentication & authorization** — JWT access + opaque refresh tokens, BCrypt(12), RBAC (`SUPER_ADMIN` / `ADMIN` / `MANAGER` / `USER`)
-- **Tenant-aware aggregates** — `User`, `Organization` with soft-delete and full audit trail (createdBy / updatedBy / createdAt / updatedAt)
-- **Observability** — Micrometer → Prometheus, structured JSON logs with correlation IDs, Actuator health/readiness/liveness probes
-- **Caching** — Redis with named caches and TTL-per-cache
-- **Resilience** — Resilience4j rate-limiting on auth endpoints
-- **OpenAPI** — Swagger UI at `/api/v1/swagger-ui.html`
-- **Data integrity** — Flyway migrations, JPA `ddl-auto: validate`
-- **Multi-channel notifications** — extensible `NotificationSender` port; Email impl included, SMS / WhatsApp / Push trivial to add
+- **Authentication & authorization** - JWT access + opaque refresh tokens, BCrypt(12), RBAC (`SUPER_ADMIN` / `ADMIN` / `MANAGER` / `USER`)
+- **Tenant-aware aggregates** - `User`, `Organization` with soft-delete and full audit trail (createdBy / updatedBy / createdAt / updatedAt)
+- **Observability** - Micrometer → Prometheus, structured JSON logs with correlation IDs, Actuator health/readiness/liveness probes
+- **Caching** - Redis with named caches and TTL-per-cache
+- **Resilience** - Resilience4j rate-limiting on auth endpoints
+- **OpenAPI** - Swagger UI at `/api/v1/swagger-ui.html`
+- **Data integrity** - Flyway migrations, JPA `ddl-auto: validate`
+- **Multi-channel notifications** - extensible `NotificationSender` port; Email impl included, SMS / WhatsApp / Push trivial to add
 
 ## Architecture at a glance
 
@@ -72,7 +72,7 @@ and decisions in [`docs/decisions/`](docs/decisions/).
 stratosphere/
 ├── backend/                 # Spring Boot 3.4 + Java 21 (Maven)
 │   ├── src/main/java/com/stratosphere/
-│   │   ├── domain/          # Pure domain types — no Spring deps
+│   │   ├── domain/          # Pure domain types - no Spring deps
 │   │   ├── application/     # Services + DTOs + Mappers + Ports
 │   │   ├── infrastructure/  # JPA, Redis, Notifications
 │   │   ├── api/             # REST controllers + advice + wrappers
@@ -183,21 +183,21 @@ Full guide: [`docs/deployment/PRODUCTION.md`](docs/deployment/PRODUCTION.md).
 - [Local setup](docs/deployment/LOCAL.md)
 - [Production deployment](docs/deployment/PRODUCTION.md)
 - ADRs:
-  - [0001 — Spring MVC + JPA over WebFlux](docs/decisions/0001-mvc-vs-webflux.md)
-  - [0002 — Hexagonal layering](docs/decisions/0002-hexagonal-architecture.md)
-  - [0003 — JWT + opaque refresh tokens](docs/decisions/0003-jwt-and-refresh-tokens.md)
+  - [0001 - Spring MVC + JPA over WebFlux](docs/decisions/0001-mvc-vs-webflux.md)
+  - [0002 - Hexagonal layering](docs/decisions/0002-hexagonal-architecture.md)
+  - [0003 - JWT + opaque refresh tokens](docs/decisions/0003-jwt-and-refresh-tokens.md)
 
 ## Status & roadmap
 
 This is an **MVP reference architecture**, not a hosted product. The auth /
 user / organization / audit / dashboard / notification scaffolding is real
-and tested. The Flutter app ships a login screen and a dashboard stub —
+and tested. The Flutter app ships a login screen and a dashboard stub -
 the remaining CRUD screens (`users`, `organizations`) are routed but TODO.
 
 Tracked future work:
 - [ ] Reset-password token store (auth currently exposes endpoint, throws `501`)
 - [ ] SMS / WhatsApp / Push notifiers (`NotificationSender` interface is ready)
-- [ ] Dashboard monthly growth — replace placeholder math with time-bucketed query
+- [ ] Dashboard monthly growth - replace placeholder math with time-bucketed query
 - [ ] Real Sonar / Checkstyle / PMD configs (workflow stub is in place)
 - [ ] Flutter user + org CRUD screens
 

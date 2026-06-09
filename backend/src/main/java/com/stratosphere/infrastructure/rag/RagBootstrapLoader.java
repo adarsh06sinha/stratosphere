@@ -12,7 +12,7 @@ import org.springframework.stereotype.Component;
 import java.util.List;
 
 /**
- * Bootstrap loader — at application-ready time, pulls every available
+ * Bootstrap loader - at application-ready time, pulls every available
  * {@link DocumentSource} and ingests it. Off by default to keep tests
  * deterministic; enable with {@code stratosphere.rag.bootstrap-on-start=true}
  * (the {@code application-local.yml} profile flips it on).
@@ -32,7 +32,7 @@ public class RagBootstrapLoader {
     @EventListener(ApplicationReadyEvent.class)
     public void onReady() {
         if (sources.isEmpty()) {
-            log.info("RagBootstrapLoader: no DocumentSource beans registered — skipping");
+            log.info("RagBootstrapLoader: no DocumentSource beans registered - skipping");
             return;
         }
         long total = 0;
@@ -41,6 +41,6 @@ public class RagBootstrapLoader {
             total += count;
             log.info("RagBootstrapLoader: ingested {} doc(s) from '{}'", count, source.sourceName());
         }
-        log.info("RagBootstrapLoader: bootstrap complete — {} document(s) indexed", total);
+        log.info("RagBootstrapLoader: bootstrap complete - {} document(s) indexed", total);
     }
 }

@@ -5,7 +5,7 @@ import java.util.Map;
 
 /**
  * A source document that will be chunked, embedded, and indexed.
- * Treated as immutable once ingested — re-ingestion produces a new id.
+ * Treated as immutable once ingested - re-ingestion produces a new id.
  *
  * <p>{@code metadata} is intentionally a free-form map. Convention:
  * Confluence pages set {@code spaceKey}, {@code pageId}; GitHub repos

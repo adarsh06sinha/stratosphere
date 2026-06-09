@@ -16,7 +16,7 @@ import java.util.List;
  */
 public interface DocumentSource {
 
-    /** Lower-case identifier — "confluence", "github", "fixture". */
+    /** Lower-case identifier - "confluence", "github", "fixture". */
     String sourceName();
 
     /** Pull the latest snapshot. Implementations should be resumable for real crawlers. */

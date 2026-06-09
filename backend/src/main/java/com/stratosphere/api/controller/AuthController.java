@@ -73,7 +73,7 @@ public class AuthController {
     @PostMapping("/forgot-password")
     public ResponseEntity<ApiResponse<Void>> forgotPassword(@Valid @RequestBody ForgotPasswordRequest req) {
         authService.forgotPassword(req);
-        // Always 200 with generic message — security best practice.
+        // Always 200 with generic message - security best practice.
         return ResponseEntity.ok(ApiResponse.ok(null, "If the email exists, a reset link has been sent"));
     }
 

@@ -24,7 +24,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * column with an HNSW index. The interface and dimension stay identical.
  *
  * <p>Search is exhaustive O(N·D). For 500K vectors at 384 dimensions
- * that's still under 50ms on modern hardware — acceptable for the MVP,
+ * that's still under 50ms on modern hardware - acceptable for the MVP,
  * not for steady-state production. The pgvector adapter would use
  * approximate nearest neighbor via HNSW.
  */
@@ -68,7 +68,7 @@ public class InMemoryVectorStore implements VectorStore {
             if (score < minScore) continue;
 
             Document parent = documentRegistry.get(e.chunk().documentId().value());
-            if (parent == null) continue; // orphaned chunk — skip rather than 500
+            if (parent == null) continue; // orphaned chunk - skip rather than 500
 
             scored.add(new RetrievedChunk(e.chunk(), parent, score));
         }

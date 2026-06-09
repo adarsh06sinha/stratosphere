@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import java.util.List;
 
 /**
- * Paginated payload — used inside {@link ApiResponse}'s data field.
+ * Paginated payload - used inside {@link ApiResponse}'s data field.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public record PageResponse<T>(

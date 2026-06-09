@@ -7,13 +7,13 @@ import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 import org.springframework.scheduling.annotation.EnableAsync;
 
 /**
- * Stratosphere Backend — entrypoint.
+ * Stratosphere Backend - entrypoint.
  *
  * <p>Hexagonal layout. {@link com.stratosphere.api},
  * {@link com.stratosphere.application}, {@link com.stratosphere.domain},
  * {@link com.stratosphere.infrastructure} are listed explicitly so that
  * adding a new package without thinking about scan boundaries makes its
- * beans invisible — a deliberate safety net.
+ * beans invisible - a deliberate safety net.
  */
 @SpringBootApplication
 @EnableJpaAuditing(auditorAwareRef = "auditorAware")

@@ -61,7 +61,7 @@ erDiagram
 
 ## Notes
 
-- IDs are 36-char UUIDs (string), not auto-increment — keeps services stateless and IDs portable.
+- IDs are 36-char UUIDs (string), not auto-increment - keeps services stateless and IDs portable.
 - `email` and `organization_name` are unique via **functional lowercase indexes** to keep case-insensitive lookups O(log n).
-- `refresh_tokens.token_hash` is a SHA-256 of the raw token — leakage of the DB does not yield usable refresh tokens.
+- `refresh_tokens.token_hash` is a SHA-256 of the raw token - leakage of the DB does not yield usable refresh tokens.
 - `audit_log` is append-only by convention; consider partitioning by month at scale.

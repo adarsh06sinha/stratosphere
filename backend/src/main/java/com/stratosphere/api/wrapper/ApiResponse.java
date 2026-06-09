@@ -7,7 +7,7 @@ import java.time.Instant;
 /**
  * Canonical response envelope for every JSON endpoint.
  *
- * <p>Shape (intentionally stable — bumping it is a v2 concern):
+ * <p>Shape (intentionally stable - bumping it is a v2 concern):
  * <pre>
  * {
  *   "success": true,

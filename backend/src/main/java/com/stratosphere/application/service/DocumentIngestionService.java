@@ -61,7 +61,7 @@ public class DocumentIngestionService {
 
         List<DocumentChunk> chunks = chunker.chunk(document);
         if (chunks.isEmpty()) {
-            log.warn("Document '{}' produced zero chunks — refusing to index", document.title());
+            log.warn("Document '{}' produced zero chunks - refusing to index", document.title());
             return new IngestDocumentResponse(document.id().value(), 0, 0L);
         }
 
@@ -73,7 +73,7 @@ public class DocumentIngestionService {
         long elapsedMillis = (System.nanoTime() - start) / 1_000_000;
         ingestionTimer.record(java.time.Duration.ofMillis(elapsedMillis));
 
-        log.info("Ingested '{}' from {} — {} chunks in {} ms",
+        log.info("Ingested '{}' from {} - {} chunks in {} ms",
                 document.title(), document.source(), chunks.size(), elapsedMillis);
         return new IngestDocumentResponse(document.id().value(), chunks.size(), elapsedMillis);
     }

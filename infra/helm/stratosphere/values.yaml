@@ -31,7 +31,7 @@ autoscaling:
 env:
   SPRING_PROFILES_ACTIVE: prod
 
-# Sensitive values — override via helm install --set or external secrets manager
+# Sensitive values - override via helm install --set or external secrets manager
 secrets:
   databaseUrl: "jdbc:postgresql://stratosphere-postgres:5432/stratosphere"
   databaseUser: "stratosphere"

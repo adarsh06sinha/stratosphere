@@ -46,7 +46,7 @@ public class SecurityConfig {
 
     @Bean
     public PasswordEncoder passwordEncoder() {
-        // Strength 12 — defensible against modern hardware in 2026.
+        // Strength 12 - defensible against modern hardware in 2026.
         return new BCryptPasswordEncoder(12);
     }
 

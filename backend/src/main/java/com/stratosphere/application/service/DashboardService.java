@@ -33,7 +33,7 @@ public class DashboardService {
         long totalOrgs = organizationRepository.count();
         long activeOrgs = organizationRepository.countByStatus(Status.ACTIVE);
 
-        // Monthly growth — placeholder math; replace with proper time-bucketed query in V2.
+        // Monthly growth - placeholder math; replace with proper time-bucketed query in V2.
         double monthlyGrowthPct = totalUsers == 0 ? 0.0 : Math.min(100.0, (activeUsers * 100.0) / totalUsers);
 
         List<DashboardMetrics.RecentActivity> recent = auditLogRepository

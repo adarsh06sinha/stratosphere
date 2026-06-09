@@ -115,7 +115,7 @@ public class AuthService {
     @Transactional
     public void resetPassword(ResetPasswordRequest req) {
         // V2: implement once a reset-token table exists.
-        log.warn("resetPassword called — not yet wired to a reset-token store");
+        log.warn("resetPassword called - not yet wired to a reset-token store");
         throw new UnsupportedOperationException("Reset password is not yet implemented in this MVP");
     }
 

@@ -2,7 +2,7 @@ package com.stratosphere.application.port;
 
 /**
  * Outbound port for notification delivery. Implementations live in
- * {@code infrastructure.notification}. Designed to be extensible — adding
+ * {@code infrastructure.notification}. Designed to be extensible - adding
  * SMS / WhatsApp / Push is implementing this interface and providing
  * the channel-specific bean.
  */

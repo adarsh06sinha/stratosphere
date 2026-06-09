@@ -19,7 +19,7 @@ import java.util.regex.Pattern;
  * float vector. The vector is L2-normalized so cosine similarity reduces
  * to a dot product in [0, 1].
  *
- * <p>This is <b>NOT a state-of-the-art semantic embedding</b> — it's a
+ * <p>This is <b>NOT a state-of-the-art semantic embedding</b> - it's a
  * lexical proxy. Two texts that share many tokens get high similarity;
  * paraphrases with no overlapping vocabulary get low similarity. That's
  * good enough to demonstrate the end-to-end pipeline, run fast tests,
@@ -54,7 +54,7 @@ public class HashingEmbeddingProvider implements EmbeddingProvider {
     @Override
     public Embedding embed(String text) {
         if (text == null || text.isBlank()) {
-            // Return a zero vector — vector store will give it score 0.
+            // Return a zero vector - vector store will give it score 0.
             return new Embedding(new float[DIMENSION]);
         }
         float[] vec = new float[DIMENSION];

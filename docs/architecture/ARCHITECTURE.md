@@ -10,16 +10,16 @@ modular monolith. Four layers, with strict dependency direction inward:
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
-│ API Layer        — Controllers, ExceptionAdvice, ResponseWrapper │  ◀── HTTP
+│ API Layer        - Controllers, ExceptionAdvice, ResponseWrapper │  ◀── HTTP
 │                    Knows about HTTP, JSON, Spring MVC.           │
 ├─────────────────────────────────────────────────────────────────┤
-│ Application Layer — Services, DTOs, MapStruct mappers, Ports    │
+│ Application Layer - Services, DTOs, MapStruct mappers, Ports    │
 │                    Orchestrates use cases. No HTTP, no JPA.     │
 ├─────────────────────────────────────────────────────────────────┤
-│ Domain Layer     — Aggregates, value objects, IDs, errors       │
+│ Domain Layer     - Aggregates, value objects, IDs, errors       │
 │                    Pure Java. No Spring. No Jakarta. No nothing.│
 ├─────────────────────────────────────────────────────────────────┤
-│ Infrastructure   — JPA entities, Redis, SES, etc. Adapters.     │  ◀── DB / SMTP / Cache
+│ Infrastructure   - JPA entities, Redis, SES, etc. Adapters.     │  ◀── DB / SMTP / Cache
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -88,7 +88,7 @@ com.stratosphere
 ├── application.*                      (services, DTOs, mappers, ports)
 ├── api.*                              (controllers, exception advice, response wrappers, correlation filter)
 ├── security.*                         (JwtService, JwtAuthenticationFilter, SecurityConfig, principal, util)
-├── infrastructure.persistence.entity  (JPA entities — auditable)
+├── infrastructure.persistence.entity  (JPA entities - auditable)
 ├── infrastructure.persistence.repository (Spring Data JPA repositories)
 ├── infrastructure.notification        (EmailNotificationSender, LoggingEmailNotificationSender)
 └── config.*                           (CacheConfig, OpenApiConfig, JpaAuditingConfig, SecurityProperties)
@@ -98,18 +98,18 @@ com.stratosphere
 
 Postgres 16. Each migration is `V<n>__<description>.sql` under
 `backend/src/main/resources/db/migration/`. Hibernate is set to
-`ddl-auto: validate` — **Flyway owns the schema**, JPA validates it
+`ddl-auto: validate` - **Flyway owns the schema**, JPA validates it
 matches at boot.
 
 Indexes are intentional, not casual:
-- `users.email` — unique, lower-cased (functional index)
-- `users.status`, `users.organization_id`, `users.role` — search filters
-- `organizations.organization_name` — unique, lower-cased
-- `audit_log (user_id, occurred_at DESC)` — time-range queries per user
+- `users.email` - unique, lower-cased (functional index)
+- `users.status`, `users.organization_id`, `users.role` - search filters
+- `organizations.organization_name` - unique, lower-cased
+- `audit_log (user_id, occurred_at DESC)` - time-range queries per user
 
 ## 6. Why this shape
 
 See the ADRs:
-- [0001 — Spring MVC + JPA over WebFlux](../decisions/0001-mvc-vs-webflux.md)
-- [0002 — Hexagonal layering](../decisions/0002-hexagonal-architecture.md)
-- [0003 — JWT + opaque refresh tokens](../decisions/0003-jwt-and-refresh-tokens.md)
+- [0001 - Spring MVC + JPA over WebFlux](../decisions/0001-mvc-vs-webflux.md)
+- [0002 - Hexagonal layering](../decisions/0002-hexagonal-architecture.md)
+- [0003 - JWT + opaque refresh tokens](../decisions/0003-jwt-and-refresh-tokens.md)

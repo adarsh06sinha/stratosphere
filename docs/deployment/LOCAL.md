@@ -7,7 +7,7 @@
 - **Docker Desktop** or equivalent (for Postgres, Redis, Mailhog)
 - **Flutter 3.24+** (only if you want to run the client)
 
-## Path A — Everything in Docker Compose
+## Path A - Everything in Docker Compose
 
 The fastest way to see the platform running end-to-end:
 
@@ -27,7 +27,7 @@ Tear down with:
 docker compose -f infra/docker/docker-compose.yml down -v
 ```
 
-## Path B — Backend on host, infra in Docker
+## Path B - Backend on host, infra in Docker
 
 ```bash
 # Just dependencies
@@ -40,7 +40,7 @@ SPRING_PROFILES_ACTIVE=local \
   mvn spring-boot:run
 ```
 
-## Path C — Pure host (no Docker)
+## Path C - Pure host (no Docker)
 
 You provide your own Postgres + Redis, then:
 
@@ -94,7 +94,7 @@ mvn verify                      # builds + tests + JaCoCo report (target/site/ja
 | Symptom                                            | Fix                                                                  |
 |----------------------------------------------------|----------------------------------------------------------------------|
 | `JWT secret must be at least 32 bytes`             | Export a longer `STRATOSPHERE_JWT_SECRET`                            |
-| Boot fails: `relation "users" does not exist`      | Flyway didn't run — check `spring.flyway.enabled=true`               |
-| Boot fails: `ddl-auto validate` mismatch           | A `@Column` is misaligned with the SQL migration — fix the migration |
-| `401 Unauthorized` on a protected endpoint         | Token expired or missing — log back in or refresh                    |
+| Boot fails: `relation "users" does not exist`      | Flyway didn't run - check `spring.flyway.enabled=true`               |
+| Boot fails: `ddl-auto validate` mismatch           | A `@Column` is misaligned with the SQL migration - fix the migration |
+| `401 Unauthorized` on a protected endpoint         | Token expired or missing - log back in or refresh                    |
 | Integration tests fail with `Could not find Docker`| Start Docker Desktop. The test uses Testcontainers.                  |

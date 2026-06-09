@@ -25,7 +25,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 /**
  * End-to-end RAG pipeline test using only the in-process default adapters.
- * No Spring context, no Postgres, no LLM — but the full flow runs:
+ * No Spring context, no Postgres, no LLM - but the full flow runs:
  * chunk → embed → upsert → query → embed → cosine-search → echo-complete.
  */
 class RagPipelineTest {
@@ -43,7 +43,7 @@ class RagPipelineTest {
         SimpleMeterRegistry meters = new SimpleMeterRegistry();
 
         // The ingestion service we want, but we need to set the chunker via reflection-free constructor
-        // — the production code already wires DocumentChunker.defaults() inside the service,
+        // - the production code already wires DocumentChunker.defaults() inside the service,
         //   so just use the constructor below.
         ingestion = new DocumentIngestionService(embeddings, vectorStore, registry, meters);
         query = new RagQueryService(embeddings, vectorStore, chat, registry, meters);

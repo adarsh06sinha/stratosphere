@@ -1,8 +1,8 @@
-# ADR 0003 — JWT access tokens + opaque refresh tokens
+# ADR 0003 - JWT access tokens + opaque refresh tokens
 
 ## Status
 
-Accepted — 2026-01-01.
+Accepted - 2026-01-01.
 
 ## Context
 
@@ -18,13 +18,13 @@ These goals pull in different directions:
 
 ## Decision
 
-Hybrid scheme — well-known industry pattern:
+Hybrid scheme - well-known industry pattern:
 
 - **Access token** is a JWT (HS256, 15 min TTL). Carries `sub` (userId),
   `email`, `role`, `orgId`. Verified per-request by `JwtAuthenticationFilter`.
   No DB lookup on the hot path.
 - **Refresh token** is an opaque high-entropy random string (48 bytes of
-  `SecureRandom`, URL-safe Base64). Never stored raw — only the SHA-256 hash
+  `SecureRandom`, URL-safe Base64). Never stored raw - only the SHA-256 hash
   is persisted in `refresh_tokens.token_hash`. Single-use (rotated on every
   refresh). 7-day TTL.
 
@@ -54,5 +54,5 @@ Logout = `UPDATE refresh_tokens SET revoked = true WHERE user_id = ?`.
 ## Implementation notes
 
 - JWT signing secret must be ≥ 32 bytes; `JwtService` fails fast at boot otherwise.
-- Constant-time comparisons not required — JWT verification is HMAC-SHA256 with constant-time semantics internally.
+- Constant-time comparisons not required - JWT verification is HMAC-SHA256 with constant-time semantics internally.
 - Future: support EdDSA-based asymmetric signing if the platform fans out to multiple verifiers.

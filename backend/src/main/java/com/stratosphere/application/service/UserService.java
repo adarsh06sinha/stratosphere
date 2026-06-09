@@ -94,7 +94,7 @@ public class UserService {
     public void delete(String id) {
         UserEntity entity = userRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException(RES_USER, id));
-        // Soft delete — preserves audit/foreign keys.
+        // Soft delete - preserves audit/foreign keys.
         entity.setStatus(Status.DELETED);
         userRepository.save(entity);
         auditService.record("USER_DELETED", RES_USER, id, null);

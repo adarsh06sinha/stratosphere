@@ -1,7 +1,7 @@
 package com.stratosphere.domain.rag;
 
 /**
- * A chunk of a document — the unit of retrieval. Always tied back to its
+ * A chunk of a document - the unit of retrieval. Always tied back to its
  * parent {@link DocumentId} so the API can construct citations after a
  * similarity search returns chunk ids.
  *
