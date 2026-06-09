@@ -1,0 +1,7 @@
+{
+  "source": "CONFLUENCE",
+  "title": "Authentication architecture",
+  "url": "https://confluence.example/display/ENG/Authentication+architecture",
+  "metadata": { "spaceKey": "ENG", "pageId": "12345" },
+  "content": "Stratosphere uses a hybrid authentication scheme. Access tokens are short-lived JWTs signed with HS256, expiring in 15 minutes, carrying the user id, email, role, and organization id as claims. Refresh tokens are opaque high-entropy random strings (48 bytes of SecureRandom, URL-safe Base64). The raw refresh token is never persisted — only a SHA-256 hash is stored in the refresh_tokens table.\n\nWhen a client refreshes, the server looks up the row by hash, validates it is not revoked and not expired, marks it revoked (single-use rotation), and issues a new access plus refresh token pair.\n\nLogout revokes every refresh token for the user via a single UPDATE statement. Password change cascades to the same revoke step automatically. JWT secrets must be at least 32 bytes; the JwtService fails fast at boot time if the configured secret is shorter.\n\nFor security headers, the SecurityFilterChain enforces HSTS with a one-year max-age and includeSubDomains, X-Frame-Options DENY, X-Content-Type-Options nosniff, and a strict referrer policy."
+}

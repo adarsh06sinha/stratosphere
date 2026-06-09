@@ -109,6 +109,13 @@ stratosphere:
   pagination:
     default-page-size: 20
     max-page-size: 100
+  rag:
+    # Adapter selection — defaults pick the stub implementations so the
+    # service works out of the box without any LLM API keys.
+    embedding-provider: ${STRATOSPHERE_RAG_EMBEDDING_PROVIDER:hashing}   # hashing | openai
+    vector-store:        ${STRATOSPHERE_RAG_VECTOR_STORE:in-memory}      # in-memory | pgvector
+    chat-provider:       ${STRATOSPHERE_RAG_CHAT_PROVIDER:echo}          # echo | openai | anthropic
+    bootstrap-on-start:  ${STRATOSPHERE_RAG_BOOTSTRAP:false}             # set true in local profile
 
 logging:
   level:

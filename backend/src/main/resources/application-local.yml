@@ -18,3 +18,7 @@ stratosphere:
   notification:
     email:
       enabled: false
+  rag:
+    # Load the fixture corpus at startup so /api/v1/rag/query works
+    # immediately against ~5 sample docs without any manual ingestion.
+    bootstrap-on-start: true

@@ -1,0 +1,7 @@
+{
+  "source": "GITHUB",
+  "title": "README — Stratosphere",
+  "url": "https://github.com/adarsh06sinha/stratosphere/blob/main/README.md",
+  "metadata": { "repo": "adarsh06sinha/stratosphere", "path": "README.md", "ref": "main" },
+  "content": "Stratosphere is an enterprise SaaS platform reference architecture built with Spring Boot 3 plus Java 21 on the backend and a Flutter cross-platform client. The backend follows clean architecture with hexagonal layering, includes JWT auth with opaque refresh tokens, RBAC with four roles, user and organization aggregates with a full audit trail, Postgres with Flyway migrations, Redis caching with named per-cache TTLs, Resilience4j rate limiting on auth endpoints, OpenAPI Swagger UI, structured JSON logs with correlation IDs, multi-channel notifications via an extensible NotificationSender port, and Prometheus metrics over Actuator.\n\nThe quick start path is to bring up the full stack with docker compose, which spins Postgres 16, Redis 7, Mailhog, and the backend container in one shot. The Swagger UI lands at /api/v1/swagger-ui.html and the seeded super admin credentials are admin@stratosphere.local with the password ChangeMe!2026. Rotate that on any non-local environment.\n\nDeployment options include raw Kubernetes manifests, a Helm chart, and an Nginx reverse proxy configuration. CI/CD is wired with GitHub Actions for the backend, frontend, and a multi-arch Docker image push to GHCR."
+}
